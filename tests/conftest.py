@@ -1,11 +1,13 @@
-import pytest
 import os
+
+import pytest
 
 
 @pytest.fixture
 def api_key():
-    key = os.environ.get("DEEPSEEK_API_KEY", "sk-test-key")
-    if not key or key == "sk-test-key":
+    """Skip tests that need a real API if DEEPSEEK_API_KEY is not set."""
+    key = os.environ.get("DEEPSEEK_API_KEY")
+    if not key:
         pytest.skip("DEEPSEEK_API_KEY not set")
     return key
 
