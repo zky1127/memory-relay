@@ -16,4 +16,6 @@ class Config:
 
     def __post_init__(self):
         if "deepseek" in self.model:
-            self.context_limit = 65536
+            # Only apply deepseek default if context_limit wasn't explicitly overridden
+            if self.context_limit is None or self.context_limit > 65536:
+                self.context_limit = 65536
