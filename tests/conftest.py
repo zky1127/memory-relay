@@ -3,6 +3,10 @@ import os
 import pytest
 
 
+def pytest_configure(config):
+    config.addinivalue_line("markers", "integration: mark test as integration smoke test (requires DEEPSEEK_API_KEY)")
+
+
 @pytest.fixture
 def api_key():
     """Skip tests that need a real API if DEEPSEEK_API_KEY is not set."""
